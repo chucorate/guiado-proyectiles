@@ -2,72 +2,62 @@
 \label{sec:no-lineal}
 
 Para el caso no lineal asumimos objetivo fijo ($\vec v_T=\vec a_T=0$), de modo que del sistema general se deduce
-
-\begin{bloquematematico}
+\begin{equation*}
 	\frac{d\vec r}{dt}=\vec v,\qquad \frac{d\vec v}{dt}=-u\langle\hat r,\hat v_M\rangle J\hat v_M.
-\end{bloquematematico}
+\end{equation*}
 
 Como $\vec v=-\vec v_M$, escribiendo $\vec r=(r_x,r_y)$ y $\vec v=-V_M(\cos\theta_M,\sin\theta_M)$ se obtiene
-
-\begin{bloquematematico}
-	\begin{aligned}
-	\dot{r}_{x}&= -V_M\cos\theta_{M}, \\
-	\dot{r}_{y}&= -V_{M}\sin\theta_{M}, \\
-	\dot{\theta}_{M}&= \frac{u}{V_{M}}\frac{r_{x}\cos\theta_{M}+r_{y}\sin\theta_{M}}{\sqrt{ r^{2}_{x}+r^{2}_{y} }},
-	\end{aligned}
-\end{bloquematematico}
+\begin{equation*}
+	\dot{r}_{x}= -V_M\cos\theta_{M},\qquad \dot{r}_{y}= -V_{M}\sin\theta_{M},\qquad \dot{\theta}_{M}= \frac{u}{V_{M}}\frac{r_{x}\cos\theta_{M}+r_{y}\sin\theta_{M}}{\sqrt{ r^{2}_{x}+r^{2}_{y} }},
+\end{equation*}
 
 con $r(0)=x_{T,0}-x_{M,0}$ y $\theta_M(0)=\operatorname{atan2}(v_{M,0}^{(2)},v_{M,0}^{(1)})$.
 
 \subsubsection[Modelamiento en función de R y L]{Modelamiento en función de $R$ y $L$}
 Recordando del modelamiento general que $\dot{\vec r}=\dot R\hat r+R\dot\lambda J\hat r$ y que aquí $\dot{\vec r}=-\vec v_M$, al proyectar sobre $\hat r$ y $J\hat r$ se obtiene directamente
-\begin{bloquematematico}
-\begin{aligned}
-\dot{R}&= -V_{M}\cos(L), & R(0)&=R_{0}, \\
-\dot{L}&= \frac{u}{V_{M}}\cos(L)+\frac{V_{M}}{R}\sin(L), & L(0)&=L_{0},
-\end{aligned}
-\end{bloquematematico}
+\begin{equation*}
+\dot{R}= -V_{M}\cos(L),  R(0)=R_{0},\qquad \dot{L}= \frac{u}{V_{M}}\cos(L)+\frac{V_{M}}{R}\sin(L),  L(0)=L_{0},
+\end{equation*}
 donde $L=\theta_M-\lambda$.
 
 \subsubsection{Condición final y problema de Bolza}
 Para evitar la singularidad en $R=0$ se introduce una tolerancia $\varepsilon>0$ y se impone la condición terminal $h(x(t_f))=0$ con $h(x):=r_x^2+r_y^2-\varepsilon^2$, de modo que la dinámica queda en la región $R\geq\varepsilon>0$. El problema de control óptimo es el problema de Bolza a tiempo final libre
-\begin{bloquematematico}
+\begin{equation*}
 \min_{\substack{t_f>0\\u\in L^\infty([0,t_f],U)}} J(u,t_f):=\int_0^{t_f}\Big(\frac{\alpha}{2}u^2+\beta\Big)dt,
-\end{bloquematematico}
+\end{equation*}
 sujeto a la dinámica no lineal, $x(0)=x_0$, y $h(x(t_f))=0$, con $U=[-u_{\max},u_{\max}]$ y $\alpha,\beta>0$. El costo terminal es nulo ($g\equiv0$), por lo que el problema es también de Lagrange.
 
 \subsubsection{Principio de Pontryagin}
 
 Con $p_0=1$ (caso normal), el prehamiltoniano es
-\begin{bloquematematico}
+\begin{equation*}
 H(x,u,p)=\frac{\alpha}{2}u^2+\beta-V_M(p_x\cos\theta_M+p_y\sin\theta_M)+\frac{p_\theta u}{V_M}c(x),
-\end{bloquematematico}
+\end{equation*}
 donde
-\begin{bloquematematico}
+\begin{equation*}
 R(x)=\sqrt{r_x^2+r_y^2},\qquad c(x)=\frac{r_x\cos\theta_M+r_y\sin\theta_M}{R(x)}.
-\end{bloquematematico}
+\end{equation*}
 Derivando $H$ respecto de $x$ se obtiene el sistema de coestado $\dot p=-\partial_x H$, que se resuelve numéricamente:
-\begin{bloquematematico}
+\begin{equation*}
 \begin{aligned}
-\dot p_x&=-\frac{p_\theta u}{V_M}\left(\frac{\cos\theta_M}{R}-\frac{r_xc}{R^2}\right),\\
-\dot p_y&=-\frac{p_\theta u}{V_M}\left(\frac{\sin\theta_M}{R}-\frac{r_yc}{R^2}\right),\\
-\dot p_\theta&=V_M(p_y\cos\theta_M-p_x\sin\theta_M)+\frac{p_\theta u}{V_MR}(r_x\sin\theta_M-r_y\cos\theta_M).
+&\dot p_x=-\frac{p_\theta u}{V_M}\left(\frac{\cos\theta_M}{R}-\frac{r_xc}{R^2}\right),\qquad \dot p_y=-\frac{p_\theta u}{V_M}\left(\frac{\sin\theta_M}{R}-\frac{r_yc}{R^2}\right), \\
+&\dot p_\theta=V_M(p_y\cos\theta_M-p_x\sin\theta_M)+\frac{p_\theta u}{V_MR}(r_x\sin\theta_M-r_y\cos\theta_M).
 \end{aligned}
-\end{bloquematematico}
+\end{equation*}
 Como $\alpha>0$, $H$ es estrictamente convexo en $u$; el mínimo con la restricción $u\in[-u_{\max},u_{\max}]$ es
-\begin{bloquematematico}
+\begin{equation*}
 u(t)=\mathrm{proj}_{[-u_{\max},u_{\max}]}\left(-\frac{p_\theta(t)c(x(t))}{\alpha V_M}\right).
-\end{bloquematematico}
+\end{equation*}
 
 \paragraph{\texorpdfstring{Condiciones necesarias en $t_f$}{Condiciones necesarias en tf}}
 Denotando $\Theta(t):=H(x(t),u(t),p(t))$, la condición de transversalidad para tiempo final libre y $g\equiv0$ da
-\begin{bloquematematico}
+\begin{equation*}
 \Theta(t_f)=0,\qquad p(t_f)=\nu\nabla h(x(t_f)),\quad \nu\in\mathbb R,
-\end{bloquematematico}
+\end{equation*}
 es decir, $p_\theta(t_f)=0$ y $(p_x(t_f),p_y(t_f))\parallel(r_x(t_f),r_y(t_f))$. Sustituyendo $u(t_f)=0$ y $p(t_f)=\nu\nabla h(x(t_f))$ en $\Theta(t_f)=0$ se concluye
-\begin{bloquematematico}
+\begin{equation*}
 \langle p(t_f),\vec v_M(t_f)\rangle=\beta.
-\end{bloquematematico}
+\end{equation*}
 
 \paragraph{Caso particular $\theta_M(0)=0$}
 Si $\theta_M(0)=0$ y la LOS está sobre el eje $x$, la trayectoria rectilínea $x(t)=(R_0-V_Mt,0,0)$ con $u\equiv0$ satisface todas las condiciones. El tiempo de llegada es $t_f^*=(R_0-\varepsilon)/V_M$ y el costo $J^*=\beta t_f^*$ es minimal pues $\int u^2\ge0$ y $t_f\ge t_f^*$.
@@ -75,11 +65,11 @@ Si $\theta_M(0)=0$ y la LOS está sobre el eje $x$, la trayectoria rectilínea $
 \subsubsection{Aplicabilidad de HJB}
 
 La ecuación de Hamilton-Jacobi-Bellman asociada al problema es
-\begin{bloquematematico}
+\begin{equation*}
 0=\min_{u\in U}\Big\{\ell(x,u)+\langle\nabla V(x),f(x,u)\rangle\Big\},\qquad V|_{\mathcal T}=0,
-\end{bloquematematico}
+\end{equation*}
 cuya solución $V(x)$ da la ley óptima
-\begin{bloquematematico}
+\begin{equation*}
 u=\mathrm{proj}_{[-u_{\max},u_{\max}]}\left(-\frac{V_{\theta_M}\,c(x)}{\alpha V_M}\right),
-\end{bloquematematico}
+\end{equation*}
 equivalente a la de Pontryagin con $p=\nabla V$. Su aplicabilidad está limitada porque la EDP es no lineal y de dimensión 3, sin solución cerrada; por eso en las simulaciones se usa Pontryagin (sistema de EDOs) resuelto con \texttt{OptimalControl.jl} e Ipopt. La formulación HJB se conserva como referencia teórica y como base para extensiones con función valor aproximada.

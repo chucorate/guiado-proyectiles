@@ -1,5 +1,10 @@
 \section{Resultados numéricos y simulaciones}
 
+
+\textbf{Herramientas}: Principio de Pontryagin, ecuaciones de Riccati,
+discretización directa con \texttt{OptimalControl.jl} e Ipopt y simulación con \texttt{DifferentialEquations.jl}.
+
+
 \subsection{Modelo lineal de un proyectil}
 % Fuente: src/modelos/lineal.ipynb, celdas 13--34 (índice desde 0).
 Las simulaciones de \texttt{lineal.ipynb} utilizan las condiciones iniciales
@@ -10,38 +15,52 @@ con tiempo de encuentro $t_f=30$. Se comparan el control de prueba $u(t)=5\sin(t
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=0.76\linewidth]{lineal/estado_control_clasico.png}
+  \includegraphics[width=0.42\linewidth]{lineal/estado_control_clasico.png}
   \caption{Chequeo de funcionamiento con el control de prueba $u(t)=5\sin(t)$.}
   \label{fig:lineal-prueba}
 \end{figure}
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=0.76\linewidth]{lineal/estado_control_paper.png}
-  \caption{Estado relativo bajo la ley del modelo lineal con restricción dura.}
-  \label{fig:lineal-dura}
-\end{figure}
-
-\begin{figure}[H]
-  \centering
-  \includegraphics[width=0.76\linewidth]{lineal/estado_control_paper_margen.png}
-  \caption{Estado relativo con penalización terminal $q_f=1$.}
-  \label{fig:lineal-blanda}
+  \begin{subfigure}[t]{0.42\linewidth}
+    \centering
+    \includegraphics[width=\linewidth]{lineal/estado_control_paper.png}
+    \caption{Restricción dura.}
+    \label{fig:lineal-dura}
+  \end{subfigure}
+  \hfill
+  \begin{subfigure}[t]{0.42\linewidth}
+    \centering
+    \includegraphics[width=\linewidth]{lineal/estado_control_paper_margen.png}
+    \caption{Penalización terminal $q_f=1$.}
+    \label{fig:lineal-blanda}
+  \end{subfigure}
+  \caption{Estado relativo transversal con restricción terminal dura y con penalización terminal.}
+  \label{fig:lineal-terminal}
 \end{figure}
 
 En las figuras~\ref{fig:lineal-dura} y~\ref{fig:lineal-blanda}, la posición relativa transversal se aproxima a cero al finalizar el intervalo. La velocidad transversal final no es nula. El control de prueba de la figura~\ref{fig:lineal-prueba} produce un comportamiento oscilatorio.
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=0.76\linewidth]{lineal/trayectoria_objetivo.png}
-  \includegraphics[width=0.76\linewidth]{lineal/trayectoria_proyectil.png}
+  \begin{subfigure}[t]{0.42\linewidth}
+    \centering
+    \includegraphics[width=\linewidth]{lineal/trayectoria_objetivo.png}
+    \caption{Objetivo.}
+  \end{subfigure}
+  \hfill
+  \begin{subfigure}[t]{0.42\linewidth}
+    \centering
+    \includegraphics[width=\linewidth]{lineal/trayectoria_proyectil.png}
+    \caption{Proyectil.}
+  \end{subfigure}
   \caption{Trayectorias individuales del objetivo y del proyectil.}
   \label{fig:lineal-individuales}
 \end{figure}
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=\linewidth]{lineal/colision.png}
+  \includegraphics[width=0.70\linewidth]{lineal/colision.png}
   % Leyenda de poster/example.tex.
   \caption{Trayectorias del objetivo y del proyectil bajo control PLC. La estrella indica la intercepción.}
   \label{fig:lineal-colision}
@@ -49,7 +68,7 @@ En las figuras~\ref{fig:lineal-dura} y~\ref{fig:lineal-blanda}, la posición rel
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=0.76\linewidth]{lineal/lineal_colision.png}
+  \includegraphics[width=0.42\linewidth]{lineal/lineal_colision.png}
   \caption{Gráfico adicional de trayectorias conservado en \texttt{lineal\_colision.png}. Sus condiciones de simulación no están identificadas en las salidas del notebook actual.}
   \label{fig:lineal-colision-adicional}
 \end{figure}
@@ -81,28 +100,34 @@ Para $\theta_0=0^\circ$, las tres configuraciones muestran una trayectoria recti
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=0.9\linewidth]{no_lineal/trayectorias_alpha_1.0_beta_1.5.png}
-  \caption{Trayectorias guardadas para $\alpha=1$ y $\beta=1.5$. Los estados de las cinco ejecuciones se indican en la tabla~\ref{tab:no-lineal}.}
-  \label{fig:no-lineal-base}
+  \begin{subfigure}[t]{0.48\linewidth}
+    \centering
+    \includegraphics[width=\linewidth]{no_lineal/trayectorias_alpha_1.0_beta_1.5.png}
+    \caption{$\alpha=1$, $\beta=1.5$.}
+    \label{fig:no-lineal-base}
+  \end{subfigure}
+  \hfill
+  \begin{subfigure}[t]{0.48\linewidth}
+    \centering
+    \includegraphics[width=\linewidth]{no_lineal/trayectorias_alpha_0.001_beta_1.5.png}
+    \caption{$\alpha=0.001$, $\beta=1.5$.}
+    \label{fig:no-lineal-alpha}
+  \end{subfigure}
+
+  \medskip
+  \begin{subfigure}[t]{0.48\linewidth}
+    \centering
+    \includegraphics[width=\linewidth]{no_lineal/trayectorias_alpha_1.0_beta_0.001.png}
+    \caption{$\alpha=1$, $\beta=0.001$.}
+    \label{fig:no-lineal-beta}
+  \end{subfigure}
+  \caption{Trayectorias guardadas para tres combinaciones de pesos. Azul corresponde a $-95^\circ$, naranja a $-90^\circ$, violeta a $-85^\circ$, verde a $-50^\circ$ y rojo a $0^\circ$. Los estados de las ejecuciones se indican en la tabla~\ref{tab:no-lineal}.}
+  \label{fig:no-lineal-pesos}
 \end{figure}
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=0.9\linewidth]{no_lineal/trayectorias_alpha_0.001_beta_1.5.png}
-  \caption{Trayectorias guardadas para $\alpha=0.001$ y $\beta=1.5$.}
-  \label{fig:no-lineal-alpha}
-\end{figure}
-
-\begin{figure}[H]
-  \centering
-  \includegraphics[width=0.9\linewidth]{no_lineal/trayectorias_alpha_1.0_beta_0.001.png}
-  \caption{Trayectorias guardadas para $\alpha=1$ y $\beta=0.001$. En las tres figuras individuales, azul corresponde a $-95^\circ$, naranja a $-90^\circ$, violeta a $-85^\circ$, verde a $-50^\circ$ y rojo a $0^\circ$.}
-  \label{fig:no-lineal-beta}
-\end{figure}
-
-\begin{figure}[H]
-  \centering
-  \includegraphics[width=\linewidth]{no_lineal/comparacion.png}
+  \includegraphics[width=0.82\linewidth]{no_lineal/comparacion.png}
   % Leyenda de poster/example.tex, con los estados documentados en la tabla.
   \caption{Soluciones numéricas comparadas para distintos ángulos iniciales (panel derecho reflejado). Las curvas azul y naranja corresponden a ejecuciones sin convergencia a una solución factible.}
   \label{fig:no-lineal-comparacion}
@@ -120,17 +145,12 @@ La resolución numérica registra \texttt{Optimal Solution Found}. El costo sin 
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=0.95\linewidth]{lineal_dos_proyectiles/solucion_analitica.png}
+  \includegraphics[width=0.56\linewidth]{lineal_dos_proyectiles/solucion_analitica.png}
   \caption{Evolución del estado bajo la ley analítica en el experimento con $\theta_d=30^\circ$.}
   \label{fig:dos-analitica}
 \end{figure}
 
-\begin{figure}[H]
-  \centering
-  \includegraphics[width=0.93\linewidth,height=0.85\textheight,keepaspectratio]{lineal_dos_proyectiles/solucion_numerica.png}
-  \caption{Estados, coestados y controles de la solución numérica para el mismo experimento.}
-  \label{fig:dos-numerica}
-\end{figure}
+
 
 Para comparar distintos ángulos relativos de llegada, los proyectiles parten desde $(0,200)$ y $(0,-200)$, con orientación inicial $0^\circ$, y el objetivo se ubica en $(10000,200)$. Se utilizan $V_M=300$, $t_f=10000/300$, $b=1000$ y $c=10$.
 
@@ -169,17 +189,21 @@ En los valores guardados, la diferencia respecto del ángulo deseado aumenta de 
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=\linewidth]{lineal_dos_proyectiles/comparacion_angulos_analitica.png}
-  % Leyenda de poster/example.tex.
-  \caption{Trayectorias de la solución analítica para distintos ángulos relativos deseados de llegada.}
-  \label{fig:dos-angulos-analitica}
-\end{figure}
-
-\begin{figure}[H]
-  \centering
-  \includegraphics[width=\linewidth]{lineal_dos_proyectiles/comparacion_angulos_numerica.png}
-  \caption{Trayectorias de la solución numérica para los mismos ángulos relativos deseados de llegada.}
-  \label{fig:dos-angulos-numerica}
+  \begin{subfigure}[t]{0.48\linewidth}
+    \centering
+    \includegraphics[width=\linewidth]{lineal_dos_proyectiles/comparacion_angulos_analitica.png}
+    \caption{Solución analítica.}
+    \label{fig:dos-angulos-analitica}
+  \end{subfigure}
+  \hfill
+  \begin{subfigure}[t]{0.48\linewidth}
+    \centering
+    \includegraphics[width=\linewidth]{lineal_dos_proyectiles/comparacion_angulos_numerica.png}
+    \caption{Solución numérica.}
+    \label{fig:dos-angulos-numerica}
+  \end{subfigure}
+  \caption{Trayectorias para los mismos ángulos relativos deseados de llegada, obtenidas con la ley analítica y con la discretización directa.}
+  \label{fig:dos-angulos}
 \end{figure}
 
 \clearpage
@@ -192,7 +216,12 @@ t_f\leq\max\left\{35,\ 1.5\cdot1.15\,
 $$
 
 \begin{table}[H]
-  \centering
+  \caption{Condiciones iniciales y convergencia de los experimentos multiproyectil.}
+  \begin{subtable}[t]{0.40\linewidth}
+  \vspace{0pt}
+\centering
+  \small
+  \setlength{\tabcolsep}{3pt}
   \caption{Posiciones y orientaciones iniciales de los proyectiles.}
   \label{tab:multi-iniciales}
   \begin{tabular}{@{}rrrr@{}}
@@ -209,24 +238,28 @@ $$
     8 & 75 & -100 & 115\\
     \bottomrule
   \end{tabular}
-\end{table}
-
-\begin{table}[H]
-  \centering
+  \end{subtable}
+  \hfill
+  \begin{subtable}[t]{0.57\linewidth}
+  \vspace{0pt}
+\centering
+  \small
+  \setlength{\tabcolsep}{3pt}
   \caption{Estado, convergencia y violación de restricciones registrados por \texttt{status}, \texttt{successful} y \texttt{constraints\_violation}.}
   \label{tab:multi-convergencia}
   \begin{tabular}{@{}rllr@{}}
     \toprule
-    $N$ & Estado & Convergencia & Violación de restricciones\\
+    $N$ & Estado & Convergencia & \shortstack{Violación de\\restricciones}\\
     \midrule
     \filastabla{tablas/multiproyectil.tex}
     \bottomrule
   \end{tabular}
+  \end{subtable}
 \end{table}
 
 Las ocho ejecuciones registran convergencia. La mayor violación de restricciones reportada corresponde a $N=4$, con aproximadamente $1.15\times10^{-6}$. Estos registros corresponden al problema discretizado. El tiempo final común y la penalización de las holguras no constituyen una comprobación de que todas las primeras llegadas ocurran exactamente al mismo instante.
 
-\input{figuras_multiproyectil}
+\input{contenido/03_figuras_multiproyectil}
 
 \subsubsection{Dos proyectiles con distancias iniciales diferentes}
 % Fuente: última celda de src/modelos/no_lineal_multiproyectil.ipynb y GIF existentes.
@@ -234,14 +267,19 @@ El segundo experimento utiliza posiciones iniciales $(-10,0)$ y $(150,0)$, orien
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=\linewidth]{multiproyectil/posiciones_lejanas_gamma_100.0_final.png}
-  \caption{Último fotograma de la animación guardada con $\gamma=100$. \href{run:figuras/multiproyectil/posiciones_lejanas_gamma_100.0.gif}{Animación original}.}
-  \label{fig:multi-lejanas-alta}
-\end{figure}
-
-\begin{figure}[H]
-  \centering
-  \includegraphics[width=\linewidth]{multiproyectil/posiciones_lejanas_gamma_0.0001_final.png}
-  \caption{Último fotograma de la animación guardada con $\gamma=0.0001$. \href{run:figuras/multiproyectil/posiciones_lejanas_gamma_0.0001.gif}{Animación original}.}
-  \label{fig:multi-lejanas-baja}
+  \begin{subfigure}[t]{0.48\linewidth}
+    \centering
+    \includegraphics[width=\linewidth]{multiproyectil/posiciones_lejanas_gamma_100.0_final.png}
+    \caption{$\gamma=100$. \href{run:figuras/multiproyectil/posiciones_lejanas_gamma_100.0.gif}{Animación original}.}
+    \label{fig:multi-lejanas-alta}
+  \end{subfigure}
+  \hfill
+  \begin{subfigure}[t]{0.48\linewidth}
+    \centering
+    \includegraphics[width=\linewidth]{multiproyectil/posiciones_lejanas_gamma_0.0001_final.png}
+    \caption{$\gamma=0.0001$. \href{run:figuras/multiproyectil/posiciones_lejanas_gamma_0.0001.gif}{Animación original}.}
+    \label{fig:multi-lejanas-baja}
+  \end{subfigure}
+  \caption{Últimos fotogramas de las animaciones con dos proyectiles a distintas distancias iniciales, para dos pesos de la penalización.}
+  \label{fig:multi-lejanas}
 \end{figure}

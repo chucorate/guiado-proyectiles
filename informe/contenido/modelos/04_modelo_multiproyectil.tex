@@ -2,71 +2,64 @@
 \label{sec:multiproyectil}
 
 La extensión está basada en el \hyperref[sec:modelamiento]{planteamiento general}. Consideramos $N$ proyectiles $M_i$, $i\in I:=\{1,\ldots,N\}$, y un único objetivo $T$, que sigue una trayectoria independiente de los proyectiles y no interactúa con ellos. Denotamos $\vec{r}_i=\vec{x}_T-\vec{x}_{M_i}$ y $\vec{v}_i=\vec{v}_T-\vec{v}_{M_i}$, de modo que
-
-\begin{bloquematematico}
+\begin{equation*}
 	\frac{d\vec{r}_i}{dt}=\vec{v}_i,\qquad
 	\frac{d\vec{v}_i}{dt}=a_TJ\hat{v}_T-u_i\langle\hat{r}_i,\hat{v}_{M_i}\rangle J\hat{v}_{M_i},\qquad\forall i\in I,
-\end{bloquematematico}
+\end{equation*}
 
 con $\hat r_i=\vec r_i/\|\vec r_i\|$, $\hat v_{M_i}=(\vec v_T-\vec v_i)/\|\vec v_T-\vec v_i\|$ y $\hat v_T=\vec v_T/\|\vec v_T\|$. La aceleración de cada proyectil está controlada por $u_i$, de modo que el control general es $u=(u_1,\ldots,u_N)$.
 
 \subsubsection{Problema de control}
 
 El estado es $x=(\vec r_1,\vec v_1,\ldots,\vec r_N,\vec v_N,\vec x_T,\vec v_T)\in\mathbb R^{4N+4}$ y suponemos $a_T=a_T(t)$ conocida. Buscamos un tiempo final común $t_f>0$ y controles $u_i(t)$ que permitan a todos los proyectiles alcanzar el objetivo en $t_f$, con tolerancia $\varepsilon>0$:
-
-\begin{bloquematematico}
+\begin{equation*}
 	h_i(x(t_f))\le0,\qquad h_i(x):=\|\vec r_i\|^2-\varepsilon^2,\qquad\forall i\in I.
-	\end{bloquematematico}
+	\end{equation*}
 	Con $U=\prod_{i\in I}[-u_{\max,i},u_{\max,i}]$ y costo instantáneo $\ell(x,u)=\frac{\alpha}{2}\sum_{i\in I}u_i^2+\beta$, el problema de Bolza a tiempo final libre es
-	\begin{bloquematematico}
+	\begin{equation*}
 	\min_{\substack{t_f>0\\u\in L^\infty([0,t_f],U)}}
 	J(u,t_f):=\int_0^{t_f}\ell(x(t),u(t))\,dt,
-\end{bloquematematico}
+\end{equation*}
 
 sujeto a la dinámica, $x(0)=x_0$, y $h_i(x(t_f))\le0$ para todo $i\in I$. La penalización del tiempo se aplica una sola vez, pues todos comparten $t_f$.
 
 Para favorecer que los proyectiles lleguen por primera vez en tiempos cercanos (evitando que uno espere cerca del objetivo mientras los demás viajan), se introducen holguras $0\le s_i(t)\le\varepsilon^2$ y se amplía el control a $w=(u,s)\in W=U\times[0,\varepsilon^2]^N$, con la restricción de trayectoria
-
-\begin{bloquematematico}
+\begin{equation*}
 	r_{x_i}(t)^2+r_{y_i}(t)^2+s_i(t)\ge\varepsilon^2,\qquad\forall t\in[0,t_f],\quad\forall i\in I.
-	\end{bloquematematico}
+	\end{equation*}
 	Mientras $R_i\ge\varepsilon$ se tiene $s_i=0$; si el proyectil entra antes ($R_i<\varepsilon$), la restricción obliga a $s_i\ge\varepsilon^2-R_i^2>0$. El costo se redefine como
-	\begin{bloquematematico}
+	\begin{equation*}
 	\ell(x,w)=\beta+\sum_{i\in I}\Big(\frac{\alpha}{2}u_i^2+\gamma s_i\Big),\qquad\alpha>0,\ \beta>0,\ \gamma>0,
-\end{bloquematematico}
+\end{equation*}
 
 donde $\gamma$ penaliza la llegada temprana.
 
 \subsubsection{Caso particular con objetivo estático}
 
 Para este caso, asumimos que el objetivo permanece fijo en $\vec x_{T,0}$, de modo que $\vec v_T=\vec a_T=0$, $\vec r_i=\vec x_{T,0}-\vec x_{M_i}$ y $\vec v_i=-\vec v_{M_i}$. La rapidez $V_{M_i}=\|\vec v_{M_i,0}\|>0$ es constante, y escribimos $\vec r_i=(r_{x_i},r_{y_i})$, $\vec v_{M_i}=V_{M_i}(\cos\theta_{M_i},\sin\theta_{M_i})$. El estado es
-
-\begin{bloquematematico}
+\begin{equation*}
 	x=(r_{x_1},r_{y_1},\theta_{M_1},\ldots,r_{x_N},r_{y_N},\theta_{M_N})\in\mathbb R^{3N}.
-\end{bloquematematico}
+\end{equation*}
 
 Aplicando el mismo razonamiento que en el \hyperref[sec:no-lineal]{modelamiento no lineal}, pero con $u_i$ perpendicular a la velocidad (en lugar de la LOS, para mayor estabilidad numérica), se obtiene
-
-\begin{bloquematematico}
+\begin{equation*}
 	\dot r_{x_i}=-V_{M_i}\cos\theta_{M_i},\qquad
 	\dot r_{y_i}=-V_{M_i}\sin\theta_{M_i},\qquad
 	\dot\theta_{M_i}=\frac{u_i}{V_{M_i}},\qquad\forall i\in I,
-\end{bloquematematico}
+\end{equation*}
 
 con $r_{x_i}(0)=x_{T,0}^{(1)}-x_{M_i,0}^{(1)}$, $r_{y_i}(0)=x_{T,0}^{(2)}-x_{M_i,0}^{(2)}$ y $\theta_{M_i}(0)=\theta_{M_i,0}$. Las condiciones terminales son $h_i(x(t_f))\le0$ y las holguras satisfacen $r_{x_i}^2+r_{y_i}^2+s_i\ge\varepsilon^2$. El problema de Bolza queda
-
-\begin{bloquematematico}
+\begin{equation*}
 	\min_{\substack{t_f>0\\w=(u,s)\in L^\infty([0,t_f],W)}}
 	J(w,t_f):=\int_0^{t_f}\Big(\beta+\frac{\alpha}{2}\sum_{i\in I}u_i^2+\gamma\sum_{i\in I}s_i\Big)dt,
-\end{bloquematematico}
+\end{equation*}
 
 sujeto a la dinámica, $x(0)=x_0$, $h_i(x(t_f))\le0$ y las restricciones de trayectoria, para todo $i\in I$.
 
 \subsubsection{Solución analítica de Jeon, Lee y Tahk (2006)}
 Para tiempo de impacto prescrito $t_d$ común, \textit{Jeon, Lee y Tahk}\scite{InSooJeon} obtienen una ley de guiado cerrada que combina una corrección de posición $a_B$ y una corrección de tiempo $a_F$:
-
-\begin{bloquematematico}
+\begin{equation*}
 	a=a_B+a_F=N V\dot\lambda\left(\frac{3}{2}-\frac{1}{2}\sqrt{1+\frac{240\,V^5}{(NV\dot\lambda)^2R_{\mathrm{go}}^3}\epsilon_T}\right),
-\end{bloquematematico}
+\end{equation*}
 
 donde $N$ es la constante de navegación, $R_{\mathrm{go}}$ la distancia al objetivo, y $\epsilon_T=\bar t_{\mathrm{go}}-\hat t_{\mathrm{go}}$ la diferencia entre el tiempo restante prescrito y el estimado.

@@ -4,98 +4,80 @@
 \subsubsection{Dinámica}
 
 Para trabajar con un sistema lineal, consideramos $a_T=0$. Del sistema general se deduce
-
-\begin{bloquematematico}
+\begin{equation*}
 	\frac{d\vec{r}}{dt}= \vec{v},\qquad
 	\frac{d\vec{v}}{dt}=-u\langle\hat r,\hat v_M\rangle J\hat v_M,\qquad
 	\frac{d\vec{v}_{T}}{dt}= 0.
-\end{bloquematematico}
+\end{equation*}
 
 Con $\langle\hat r,\hat v_M\rangle=\cos L$, escribiendo $\vec r=(r_x,r_y)$ y $\vec v=(v_x,v_y)$ se tiene $\dot r_x=v_x$, $\dot r_y=v_y$, y
-
-\begin{bloquematematico}
+\begin{equation*}
 	\frac{d}{dt}\begin{pmatrix}v_{x} \\ v_{y}\end{pmatrix}
 	=u\cos(L)\begin{pmatrix}\sin\theta_M\\ -\cos\theta_M\end{pmatrix}.
-\end{bloquematematico}
+\end{equation*}
 
 Asumimos $\lambda$ y $\theta_M$ pequeños, de modo que $\cos L\approx1$, $\cos\theta_M\approx1$ y $\sin\theta_M\approx\theta_M$. Al linealizar alrededor de una trayectoria rectilínea con $\lambda\approx\theta_M\approx u\approx0$, el término $u\theta_M$ es de segundo orden y se obtiene
-
-\begin{bloquematematico}
+\begin{equation*}
 	\dot v_x\approx0,\qquad \dot v_y\approx-u.
-\end{bloquematematico}
+\end{equation*}
 
 Además, la velocidad de acercamiento $V_c=-\dot R=-\langle\vec v,\hat r\rangle$ es positiva: $V_c\approx-v_x>0$. Así, basta controlar la componente $y$, y definiendo $z=(r_y,v_y)$ el sistema se reduce a
+\begin{equation*}
+	\frac{dz}{dt}=Az+Bu,\qquad z(0)=\begin{pmatrix}r_{y,0}\\v_{y,0}\end{pmatrix},\quad A=\begin{pmatrix}0&1\\0&0\end{pmatrix},\quad B=\begin{pmatrix}0\\-1\end{pmatrix}.
+\end{equation*}
 
-\begin{bloquematematico}
-	\frac{dz}{dt}=\underbrace{\begin{pmatrix}0&1\\0&0\end{pmatrix}}_{A}z+\underbrace{\begin{pmatrix}0\\-1\end{pmatrix}}_{B}u,\qquad z(0)=\begin{pmatrix}r_{y,0}\\v_{y,0}\end{pmatrix}.
-\end{bloquematematico}
+A continuación se estudiaron distintas propiedades del sistema.
 
-\subsubsection{Controlabilidad}
-
-La matriz de Kalman es
-
-\begin{bloquematematico}
+\textbf{Controlabilidad:} La matriz de Kalman de la dinámica está dada por
+\begin{equation*}
 	K=\left[B\,|\,AB\right]=\begin{pmatrix}0&-1\\-1&0\end{pmatrix},
-\end{bloquematematico}
+\end{equation*}
 
 con $\det K=-1\neq0$, por lo que el sistema es controlable. Luego, como el sistema es autónomo se tiene que es controlable a tiempo $t_f$.
 
-\subsubsection{Observabilidad}
+\textbf{Observabilidad:} El sistema reducido es una proyección del extendido de la forma $z=Px$. En este caso, la proyección $P$ y la matriz de observabilidad $\mathcal{O}$ están dadas por
+\begin{equation*}
+	P=\begin{pmatrix}0&1&0&0\\0&0&0&1\end{pmatrix},\qquad \mathcal{O}=\begin{pmatrix}P\\PA_{\mathrm{orig}}\end{pmatrix}=\begin{pmatrix}0&1&0&0\\0&0&0&1\\0&0&0&1\\0&0&0&0\end{pmatrix},
+\end{equation*}
 
-El sistema reducido es una proyección del extendido:
+dado que que $A_{\mathrm{orig}}^2=0$. Se tiene que $\mathrm{rango}(\mathcal{O})=2<4$, por lo que el extendido \textbf{no es observable} desde $z=(r_y,v_y)$: las componentes $r_x,v_x$ son invisibles. Esto confirma que la suposición cinemática sobre $x$ es necesaria para conocer el estado completo; en la práctica, $r_x,v_x$ se obtienen de un radar o de un modelo cinemático externo, no de la salida $z$.
 
-\begin{bloquematematico}
-	z=Px,\qquad P=\begin{pmatrix}0&1&0&0\\0&0&0&1\end{pmatrix}.
-\end{bloquematematico}
-
-La matriz de observabilidad del extendido desde $z$ es (notando que $A_{\mathrm{orig}}^2=0$)
-
-\begin{bloquematematico}
-	\mathcal{O}=\begin{pmatrix}P\\PA_{\mathrm{orig}}\end{pmatrix}=\begin{pmatrix}0&1&0&0\\0&0&0&1\\0&0&0&1\\0&0&0&0\end{pmatrix},
-\end{bloquematematico}
-
-Su rango es $2<4$, por lo que el extendido \textbf{no es observable} desde $z=(r_y,v_y)$: las componentes $r_x,v_x$ son invisibles. Esto confirma que la suposición cinemática sobre $x$ es necesaria para conocer el estado completo; en la práctica, $r_x,v_x$ se obtienen de un radar o de un modelo cinemático externo, no de la salida $z$.
-
-\subsubsection{Estabilidad}
-
-El sistema es estabilizable por feedback lineal si existe $K=(k_1,k_2)$ tal que $A+BK$ es Hurwitz:
-\begin{bloquematematico}
+\textbf{Estabilidad:} El sistema es estabilizable por feedback lineal si existe $K=(k_1,k_2)$ tal que $A+BK$ es Hurwitz:
+\begin{equation*}
 	A+BK=\begin{pmatrix}0&1\\-k_1&-k_2\end{pmatrix}
 	\qquad \implies \qquad
 	\lambda=\frac{-k_2\pm\sqrt{k_2^2-4k_1}}{2}.
-\end{bloquematematico}
+\end{equation*}
 
 Con $k_1=6$ y $k_2=3$, ambos valores propios tienen parte real $-3/2<0$, luego $A+BK$ es Hurwitz y el sistema es estabilizable.
 
-\subsubsection{Compensador asintótico}
-
-En la práctica solo se mide $r_y$ (seeker), por lo que se requiere un observador para estimar $v_y$. Se usa un observador de Luenberger de orden completo:
-\begin{bloquematematico}
+\textbf{Compensador asintótico:} En la práctica solo se mide $r_y$ (seeker), por lo que se requiere un observador para estimar $v_y$. Se usa un observador de Luenberger de orden completo:
+\begin{equation*}
 \dot{\hat z}=A\hat z+Bu+L(y-C\hat z),\qquad y=Cz,\quad C=(1,0),
-\end{bloquematematico}
+\end{equation*}
 con $L\in\mathbb R^{2\times1}$ tal que $A-LC$ es Hurwitz. El error $e=z-\hat z$ satisface $\dot e=(A-LC)e$, luego $e(t)\to0$ exponencialmente. Por el principio de separación, el compensador $u=K\hat z$ estabiliza el sistema si $A+BK$ y $A-LC$ lo son. Para el PLC de horizonte finito se usa $u=K_{\mathrm{PLC}}(t)\hat z$ con $L$ suficientemente rápido (polos de $A-LC$ mucho más a la izquierda que $1/t_f$) para que $\hat z\approx z$ antes de $t_f$. Esta combinación es válida por separación en horizonte finito (Anderson \& Moore, cap.~7).
 
 \subsubsection[PLC con qf a infinito]{PLC (con $q_f\to\infty$)}
 
 La función de costo del PLC es
-\begin{bloquematematico}
+\begin{equation*}
 J(u):=q_f\,r_y(t_f)^2+\int_0^{t_f}u^2(t)\,dt,
-\end{bloquematematico}
+\end{equation*}
 donde $q_f>0$ penaliza la separación vertical final. Se deja $q_f$ como variable para estudiar el límite $q_f\to\infty$ (restricción dura). El tiempo de encuentro es $t_f=-r_{x,0}/v_{x,0}>0$, pues $r_x(t)=r_{x,0}+v_{x,0}t$ con $r_{x,0}>0$ y $v_{x,0}<0$. Definimos $t_{\mathrm{go}}=t_f-t>0$ para $0\le t<t_f$.
 
 Como el control es de dimensión 1, la condición de existencia y unicidad del PLC se cumple y la solución de feedback lineal Riccati es
-\begin{bloquematematico}
+\begin{equation*}
 u(t)=B^TE(t)z(t),
-\end{bloquematematico}
+\end{equation*}
 donde $E(t)$ satisface la ecuación de Riccati
-\begin{bloquematematico}
+\begin{equation*}
 \dot E(t)=-A^TE(t)-E^T(t)A-E^T(t)BB^TE(t),\qquad E(t_f)=-Q,
-\end{bloquematematico}
+\end{equation*}
 con $Q=\mathrm{diag}(q_f,0)$. En \textit{Palumbo et al.}~\scite{Palumbo} se da la solución simbólica
-\begin{bloquematematico}
+\begin{equation*}
 u_{q_f}(t)=\frac{3}{t_{\mathrm{go}}^2}\left[\frac{r_{y,t}+v_{y,t}\cdot t_{\mathrm{go}}}{1+\frac{3}{q_f t_{\mathrm{go}}^3}}\right],
-\end{bloquematematico}
+\end{equation*}
 y en el límite $q_f\to\infty$ (restricción dura) se obtiene la ley PLC clásica
-\begin{bloquematematico}
+\begin{equation*}
 u_\infty(t)=\frac{3}{t_{\mathrm{go}}^2}\left[r_{y,t}+v_{y,t}\cdot t_{\mathrm{go}}\right].
-\end{bloquematematico}
+\end{equation*}
