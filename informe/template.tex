@@ -3327,8 +3327,8 @@
 \newcommand{\chapteranum}[1]{%
 	\corecheckchapterenabled%
 	\emptyvarerr{\chapteranum}{#1}{Titulo no definido}%
-	\phantomsection%
 	\needspace{3\baselineskip}%
+	\phantomsection%
 	\chapter*{#1}%
 	\addcontentsline{toc}{chapter}{#1}%
 	\ifthenelse{\equal{\anumsecaddtocounter}{true}}{\stepcounter{chapter}}{}%
@@ -3342,8 +3342,8 @@
 % 	#1	Título
 \newcommand{\sectionanum}[1]{%
 	\emptyvarerr{\sectionanum}{#1}{Titulo no definido}%
-	\phantomsection%
 	\needspace{3\baselineskip}%
+	\phantomsection%
 	\section*{#1}%
 	\addcontentsline{toc}{section}{#1}%
 	\ifthenelse{\equal{\anumsecaddtocounter}{true}}{\stepcounter{section}}{}%
@@ -3357,8 +3357,8 @@
 % 	#1	Título
 \newcommand{\sectionanumnoi}[1]{%
 	\emptyvarerr{\sectionanumnoi}{#1}{Titulo no definido}%
-	\phantomsection%
 	\needspace{3\baselineskip}%
+	\phantomsection%
 	\section*{#1}%
 	\ifthenelse{\equal{\anumsecaddtocounter}{true}}{\stepcounter{section}}{}%
 	\changeheadertitle{#1}%
@@ -3505,8 +3505,8 @@
 	\emptyvarerr{\newchapter}{#1}{Titulo no definido}%
 	\clearpage%
 	\stepcounter{section}%
-	\phantomsection%
 	\needspace{3\baselineskip}%
+	\phantomsection%
 	\vspace* {3cm}%
 	\noindent {\huge{\textbf{\namechapter\ \thesection}}} \\%
 	\vspace* {0.5cm} \\%

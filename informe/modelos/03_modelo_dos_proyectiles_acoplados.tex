@@ -9,13 +9,13 @@ En el caso de un sólo proyectil, de los modelamientos anteriores tenemos que la
 \end{bloquematematico}
 
 
-donde $u$ controla la aceleración normal del proyectil. La deducción es análoga a como se hizo en el caso lineal de un proyectil, solo que ahora se usa la convención de que $u$ tenga signo positivo en lugar de negativo para poder usar los resultados del paper \href{https://www.icas.org/icas_archive/ICAS2016/data/papers/2016_0387_paper.pdf}{Closed-Form Cooperative Guidance Law For Two Missiles With Coupled Terminal Velocity Constraints}.
+donde $u$ controla la aceleración normal del proyectil. La deducción es análoga a como se hizo en el caso lineal de un proyectil, solo que ahora se usa la convención de que $u$ tenga signo positivo en lugar de negativo para poder usar los resultados del paper \textit{Closed-Form Cooperative Guidance Law For Two Missiles With Coupled Terminal Velocity Constraints}\scite{Lee}.
 
 En el caso de dos misiles, consideramos los estados $(y_1,\dot{y}_1)$ para primer proyectil, y $(y_2,\dot{y}_2)$ para el segundo, de manera que el estado completo está dado por 
 
 
 \begin{bloquematematico}
-x(t)=\Big(y_{1}(t),\dot{y_{1}}(t),y_{2}(t),\dot{y}_{2}(t)\Big).
+x(t)=\left(y_{1}(t),\dot{y_{1}}(t),y_{2}(t),\dot{y}_{2}(t)\right).
 \end{bloquematematico}
 
 
@@ -49,7 +49,7 @@ donde $b>0$ es un parámetro que mide qué tanto se penalizan los errores entre 
 
 \subsubsection{Soluciones analíticas}
 
-En base al \href{https://www.icas.org/icas_archive/ICAS2016/data/papers/2016_0387_paper.pdf}{paper mencionado}, se desprende que para el sistema anterior el control óptimo está dado por 
+En base al paper mencionado\scite{Lee}, se desprende que para el sistema anterior el control óptimo está dado por 
 
 
 \begin{bloquematematico}
