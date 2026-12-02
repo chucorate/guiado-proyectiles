@@ -1,24 +1,24 @@
 \subsection{Caso No Lineal}
 \label{sec:no-lineal}
 
-Para el caso no lineal asumimos objetivo fijo ($\vec v_T=\vec a_T=0$), de modo que del sistema general se deduce
+Para el caso no lineal asumimos objetivo fijo ($\vec v_T=\vec a_T=0$), de modo que del sistema general~\eqref{eq:modelo-general} se deduce
 \begin{equation*}
 	\frac{d\vec r}{dt}=\vec v,\qquad \frac{d\vec v}{dt}=-u\langle\hat r,\hat v_M\rangle J\hat v_M.
 \end{equation*}
 
-Como $\vec v=-\vec v_M$, escribiendo $\vec r=(r_x,r_y)$ y $\vec v=-V_M(\cos\theta_M,\sin\theta_M)$ se obtiene
-\begin{equation*}
+Como $V_M$ es constante, la aceleración del proyectil satisface $\dot{\vec v}_M=V_M\dot\theta_M J\hat v_M=u\cos L\,J\hat v_M$, de donde $\dot\theta_M=(u/V_M)\cos L$. Para $x=(r_x,r_y,\theta_M)$, definimos $c(x):=\cos L=\langle\hat r,\hat v_M\rangle=(r_x\cos\theta_M+r_y\sin\theta_M)/R$. Usando $\vec v=-\vec v_M$, se obtiene
+\begin{equation}
+\label{eq:modelo-no-lineal}
 	\dot{r}_{x}= -V_M\cos\theta_{M},\qquad \dot{r}_{y}= -V_{M}\sin\theta_{M},\qquad \dot{\theta}_{M}= \frac{u}{V_{M}}\frac{r_{x}\cos\theta_{M}+r_{y}\sin\theta_{M}}{\sqrt{ r^{2}_{x}+r^{2}_{y} }},
-\end{equation*}
+\end{equation}
 
 con $r(0)=x_{T,0}-x_{M,0}$ y $\theta_M(0)=\operatorname{atan2}(v_{M,0}^{(2)},v_{M,0}^{(1)})$.
 
 \subsubsection[Modelamiento en función de R y L]{Modelamiento en función de $R$ y $L$}
-Recordando del modelamiento general que $\dot{\vec r}=\dot R\hat r+R\dot\lambda J\hat r$ y que aquí $\dot{\vec r}=-\vec v_M$, al proyectar sobre $\hat r$ y $J\hat r$ se obtiene directamente
+La distancia al objetivo es $R(x)=\sqrt{r_x^2+r_y^2}$ y el ángulo relativo a la LOS es $L=\theta_M-\lambda$. Recordando del modelamiento general que $\dot{\vec r}=\dot R\hat r+R\dot\lambda J\hat r$ y que aquí $\dot{\vec r}=-\vec v_M$, al proyectar sobre $\hat r$ y $J\hat r$ se obtiene directamente
 \begin{equation*}
 \dot{R}= -V_{M}\cos(L),  R(0)=R_{0},\qquad \dot{L}= \frac{u}{V_{M}}\cos(L)+\frac{V_{M}}{R}\sin(L),  L(0)=L_{0},
 \end{equation*}
-donde $L=\theta_M-\lambda$.
 
 \subsubsection{Condición final y problema de Bolza}
 Para evitar la singularidad en $R=0$ se introduce una tolerancia $\varepsilon>0$ y se impone la condición terminal $h(x(t_f))=0$ con $h(x):=r_x^2+r_y^2-\varepsilon^2$, de modo que la dinámica queda en la región $R\geq\varepsilon>0$. El problema de control óptimo es el problema de Bolza a tiempo final libre
@@ -29,14 +29,11 @@ sujeto a la dinámica no lineal, $x(0)=x_0$, y $h(x(t_f))=0$, con $U=[-u_{\max},
 
 \subsubsection{Principio de Pontryagin}
 
-Con $p_0=1$ (caso normal), el prehamiltoniano es
+Con la convención de minimizar el prehamiltoniano, el multiplicador del costo puede tomarse como $p_0\in\{0,1\}$, con $(p_0,p(t))\neq(0,0)$. El prehamiltoniano es
 \begin{equation*}
-H(x,u,p)=\frac{\alpha}{2}u^2+\beta-V_M(p_x\cos\theta_M+p_y\sin\theta_M)+\frac{p_\theta u}{V_M}c(x),
+H(x,u,p,p_0)=p_0\left(\frac{\alpha}{2}u^2+\beta\right)-V_M(p_x\cos\theta_M+p_y\sin\theta_M)+\frac{p_\theta u}{V_M}c(x).
 \end{equation*}
-donde
-\begin{equation*}
-R(x)=\sqrt{r_x^2+r_y^2},\qquad c(x)=\frac{r_x\cos\theta_M+r_y\sin\theta_M}{R(x)}.
-\end{equation*}
+
 Derivando $H$ respecto de $x$ se obtiene el sistema de coestado $\dot p=-\partial_x H$, que se resuelve numéricamente:
 \begin{equation*}
 \begin{aligned}
@@ -44,23 +41,27 @@ Derivando $H$ respecto de $x$ se obtiene el sistema de coestado $\dot p=-\partia
 &\dot p_\theta=V_M(p_y\cos\theta_M-p_x\sin\theta_M)+\frac{p_\theta u}{V_MR}(r_x\sin\theta_M-r_y\cos\theta_M).
 \end{aligned}
 \end{equation*}
-Como $\alpha>0$, $H$ es estrictamente convexo en $u$; el mínimo con la restricción $u\in[-u_{\max},u_{\max}]$ es
-\begin{equation*}
+
+Si $p_0=1$, $H$ es estrictamente convexo en $u$ porque $\alpha>0$, y el mínimo con la restricción $u\in[-u_{\max},u_{\max}]$ es
+\begin{equation}
+\label{eq:control-no-lineal}
 u(t)=\mathrm{proj}_{[-u_{\max},u_{\max}]}\left(-\frac{p_\theta(t)c(x(t))}{\alpha V_M}\right).
-\end{equation*}
+\end{equation}
+
+Si $p_0=0$, el prehamiltoniano es afín en $u$. Definiendo $\varphi(t)=p_\theta(t)c(x(t))/V_M$, su minimización da $u=-u_{\max}$ si $\varphi>0$ y $u=u_{\max}$ si $\varphi<0$. Cuando $\varphi=0$, cualquier $u\in U$ minimiza $H$ en ese instante y esta condición no determina el control.
 
 \paragraph{\texorpdfstring{Condiciones necesarias en $t_f$}{Condiciones necesarias en tf}}
-Denotando $\Theta(t):=H(x(t),u(t),p(t))$, la condición de transversalidad para tiempo final libre y $g\equiv0$ da
+Para $p_0=1$, denotamos $x_f=x(t_f)$ y $\Theta(t)=H(x(t),u(t),p(t),1)$. Como el tiempo y el estado iniciales son fijos y $g\equiv0$, la transversalidad se reduce a $\Theta(t_f)\,dt_f-\langle p(t_f),dx_f\rangle=0$ para las variaciones terminales admisibles. El tiempo final es libre, por lo que $dt_f$ es arbitrario y se obtiene $\Theta(t_f)=0$.
+
+La posición final pertenece a la circunferencia $h(x_f)=0$, cuyas variaciones tangentes cumplen $\langle\nabla h(x_f),dx_f\rangle=0$. Por tanto, $p(t_f)$ debe ser normal a esa frontera, es decir que existe $\nu\in\mathbb R$ tal que $p(t_f)=\nu\nabla h(x_f)$, donde $\nabla h(x_f)=(2r_x(t_f),2r_y(t_f),0)\neq0$. Así, $(p_x,p_y)$ tiene dirección radial, mientras que $p_\theta(t_f)=0$ porque la orientación final es libre. Las condiciones resultantes son
 \begin{equation*}
-\Theta(t_f)=0,\qquad p(t_f)=\nu\nabla h(x(t_f)),\quad \nu\in\mathbb R,
-\end{equation*}
-es decir, $p_\theta(t_f)=0$ y $(p_x(t_f),p_y(t_f))\parallel(r_x(t_f),r_y(t_f))$. Sustituyendo $u(t_f)=0$ y $p(t_f)=\nu\nabla h(x(t_f))$ en $\Theta(t_f)=0$ se concluye
-\begin{equation*}
-\langle p(t_f),\vec v_M(t_f)\rangle=\beta.
+-r_y(t_f)p_x(t_f)+r_x(t_f)p_y(t_f)=0,\qquad p_\theta(t_f)=0,\qquad \Theta(t_f)=0.
 \end{equation*}
 
-\paragraph{Caso particular $\theta_M(0)=0$}
-Si $\theta_M(0)=0$ y la LOS está sobre el eje $x$, la trayectoria rectilínea $x(t)=(R_0-V_Mt,0,0)$ con $u\equiv0$ satisface todas las condiciones. El tiempo de llegada es $t_f^*=(R_0-\varepsilon)/V_M$ y el costo $J^*=\beta t_f^*$ es minimal pues $\int u^2\ge0$ y $t_f\ge t_f^*$.
+Al sustituir $p_\theta(t_f)=0$ en la ley~\eqref{eq:control-no-lineal} se obtiene $u(t_f)=0$. Tomando $p_r=(p_x,p_y)$, la evaluación de $\Theta(t_f)=0$ da $0=\beta-\langle p_r(t_f),\vec v_M(t_f)\rangle$, es decir,
+\begin{equation*}
+\langle p_r(t_f),\vec v_M(t_f)\rangle=\beta.
+\end{equation*}
 
 \subsubsection{Aplicabilidad de HJB}
 
@@ -68,8 +69,10 @@ La ecuación de Hamilton-Jacobi-Bellman asociada al problema es
 \begin{equation*}
 0=\min_{u\in U}\Big\{\ell(x,u)+\langle\nabla V(x),f(x,u)\rangle\Big\},\qquad V|_{\mathcal T}=0,
 \end{equation*}
+
 cuya solución $V(x)$ da la ley óptima
 \begin{equation*}
 u=\mathrm{proj}_{[-u_{\max},u_{\max}]}\left(-\frac{V_{\theta_M}\,c(x)}{\alpha V_M}\right),
 \end{equation*}
-equivalente a la de Pontryagin con $p=\nabla V$. Su aplicabilidad está limitada porque la EDP es no lineal y de dimensión 3, sin solución cerrada; por eso en las simulaciones se usa Pontryagin (sistema de EDOs) resuelto con \texttt{OptimalControl.jl} e Ipopt. La formulación HJB se conserva como referencia teórica y como base para extensiones con función valor aproximada.
+
+coincidente con la expresión de Pontryagin para $p_0=1$ y $p=\nabla V$, cuando $V$ es diferenciable. En general, tanto la formulación por Pontryagin y HJB no tienen solución analítica.

@@ -1,17 +1,13 @@
 \subsection{Extensión general a múltiples proyectiles}
 \label{sec:multiproyectil}
 
-La extensión está basada en el \hyperref[sec:modelamiento]{planteamiento general}. Consideramos $N$ proyectiles $M_i$, $i\in I:=\{1,\ldots,N\}$, y un único objetivo $T$, que sigue una trayectoria independiente de los proyectiles y no interactúa con ellos. Denotamos $\vec{r}_i=\vec{x}_T-\vec{x}_{M_i}$ y $\vec{v}_i=\vec{v}_T-\vec{v}_{M_i}$, de modo que
+La extensión está basada en el modelo general~\eqref{eq:modelo-general}. Consideramos $N$ proyectiles $M_i$, $i\in I:=\{1,\ldots,N\}$, y un único objetivo $T$, que sigue una trayectoria independiente de los proyectiles y no interactúa con ellos. Denotamos $\vec{r}_i=\vec{x}_T-\vec{x}_{M_i}$ y $\vec{v}_i=\vec{v}_T-\vec{v}_{M_i}$, de modo que
 \begin{equation*}
 	\frac{d\vec{r}_i}{dt}=\vec{v}_i,\qquad
 	\frac{d\vec{v}_i}{dt}=a_TJ\hat{v}_T-u_i\langle\hat{r}_i,\hat{v}_{M_i}\rangle J\hat{v}_{M_i},\qquad\forall i\in I,
 \end{equation*}
 
-con $\hat r_i=\vec r_i/\|\vec r_i\|$, $\hat v_{M_i}=(\vec v_T-\vec v_i)/\|\vec v_T-\vec v_i\|$ y $\hat v_T=\vec v_T/\|\vec v_T\|$. La aceleración de cada proyectil está controlada por $u_i$, de modo que el control general es $u=(u_1,\ldots,u_N)$.
-
-\subsubsection{Problema de control}
-
-El estado es $x=(\vec r_1,\vec v_1,\ldots,\vec r_N,\vec v_N,\vec x_T,\vec v_T)\in\mathbb R^{4N+4}$ y suponemos $a_T=a_T(t)$ conocida. Buscamos un tiempo final común $t_f>0$ y controles $u_i(t)$ que permitan a todos los proyectiles alcanzar el objetivo en $t_f$, con tolerancia $\varepsilon>0$:
+con $\hat r_i=\vec r_i/\|\vec r_i\|$, $\hat v_{M_i}=(\vec v_T-\vec v_i)/\|\vec v_T-\vec v_i\|$ y $\hat v_T=\vec v_T/\|\vec v_T\|$. La aceleración de cada proyectil está controlada por $u_i$, de modo que el control general es $u=(u_1,\ldots,u_N)$, y además el estado completo del sistema es $x=(\vec r_1,\vec v_1,\ldots,\vec r_N,\vec v_N,\vec x_T,\vec v_T)\in\mathbb R^{4N+4}$. Suponiendo $a_T=a_T(t)$ conocida, buscamos un tiempo final común $t_f>0$ y controles $u_i(t)$ que permitan a todos los proyectiles alcanzar el objetivo en $t_f$, con tolerancia $\varepsilon>0$:
 \begin{equation*}
 	h_i(x(t_f))\le0,\qquad h_i(x):=\|\vec r_i\|^2-\varepsilon^2,\qquad\forall i\in I.
 	\end{equation*}
@@ -21,27 +17,24 @@ El estado es $x=(\vec r_1,\vec v_1,\ldots,\vec r_N,\vec v_N,\vec x_T,\vec v_T)\i
 	J(u,t_f):=\int_0^{t_f}\ell(x(t),u(t))\,dt,
 \end{equation*}
 
-sujeto a la dinámica, $x(0)=x_0$, y $h_i(x(t_f))\le0$ para todo $i\in I$. La penalización del tiempo se aplica una sola vez, pues todos comparten $t_f$.
+sujeto a la dinámica, $x(0)=x_0$, y $h_i(x(t_f))\le0$ para todo $i\in I$.
 
 Para favorecer que los proyectiles lleguen por primera vez en tiempos cercanos (evitando que uno espere cerca del objetivo mientras los demás viajan), se introducen holguras $0\le s_i(t)\le\varepsilon^2$ y se amplía el control a $w=(u,s)\in W=U\times[0,\varepsilon^2]^N$, con la restricción de trayectoria
+\begin{equation}
+\label{eq:restriccion-entrada}
+r_{x_i}(t)^2+r_{y_i}(t)^2+s_i(t)\ge\varepsilon^2,\qquad\forall t\in[0,t_f],\quad\forall i\in I.
+\end{equation}
+
+Mientras $R_i\ge\varepsilon$ se tiene $s_i=0$; si el proyectil entra antes ($R_i<\varepsilon$), la restricción~\eqref{eq:restriccion-entrada} obliga a $s_i\ge\varepsilon^2-R_i^2>0$. El costo se redefine como sigue, donde $\gamma$ penaliza la llegada temprana.
 \begin{equation*}
-	r_{x_i}(t)^2+r_{y_i}(t)^2+s_i(t)\ge\varepsilon^2,\qquad\forall t\in[0,t_f],\quad\forall i\in I.
-	\end{equation*}
-	Mientras $R_i\ge\varepsilon$ se tiene $s_i=0$; si el proyectil entra antes ($R_i<\varepsilon$), la restricción obliga a $s_i\ge\varepsilon^2-R_i^2>0$. El costo se redefine como
-	\begin{equation*}
 	\ell(x,w)=\beta+\sum_{i\in I}\Big(\frac{\alpha}{2}u_i^2+\gamma s_i\Big),\qquad\alpha>0,\ \beta>0,\ \gamma>0,
 \end{equation*}
 
-donde $\gamma$ penaliza la llegada temprana.
-
 \subsubsection{Caso particular con objetivo estático}
 
-Para este caso, asumimos que el objetivo permanece fijo en $\vec x_{T,0}$, de modo que $\vec v_T=\vec a_T=0$, $\vec r_i=\vec x_{T,0}-\vec x_{M_i}$ y $\vec v_i=-\vec v_{M_i}$. La rapidez $V_{M_i}=\|\vec v_{M_i,0}\|>0$ es constante, y escribimos $\vec r_i=(r_{x_i},r_{y_i})$, $\vec v_{M_i}=V_{M_i}(\cos\theta_{M_i},\sin\theta_{M_i})$. El estado es
-\begin{equation*}
-	x=(r_{x_1},r_{y_1},\theta_{M_1},\ldots,r_{x_N},r_{y_N},\theta_{M_N})\in\mathbb R^{3N}.
-\end{equation*}
+Para este caso, asumimos que el objetivo permanece fijo en $\vec x_{T,0}$, de modo que $\vec v_T=\vec a_T=0$, $\vec r_i=\vec x_{T,0}-\vec x_{M_i}$ y $\vec v_i=-\vec v_{M_i}$. La rapidez $V_{M_i}=\|\vec v_{M_i,0}\|>0$ es constante, y escribimos $\vec r_i=(r_{x_i},r_{y_i})$, $\vec v_{M_i}=V_{M_i}(\cos\theta_{M_i},\sin\theta_{M_i})$. El estado en este caso es $x=(r_{x_1},r_{y_1},\theta_{M_1},\ldots,r_{x_N},r_{y_N},\theta_{M_N})\in\mathbb R^{3N}$.
 
-Aplicando el mismo razonamiento que en el \hyperref[sec:no-lineal]{modelamiento no lineal}, pero con $u_i$ perpendicular a la velocidad (en lugar de la LOS, para mayor estabilidad numérica), se obtiene
+Aplicando el mismo razonamiento que en el modelo no lineal~\eqref{eq:modelo-no-lineal}, pero con $u_i$ perpendicular a la velocidad (en lugar de la LOS, para mayor estabilidad numérica), se obtiene
 \begin{equation*}
 	\dot r_{x_i}=-V_{M_i}\cos\theta_{M_i},\qquad
 	\dot r_{y_i}=-V_{M_i}\sin\theta_{M_i},\qquad
@@ -57,7 +50,7 @@ con $r_{x_i}(0)=x_{T,0}^{(1)}-x_{M_i,0}^{(1)}$, $r_{y_i}(0)=x_{T,0}^{(2)}-x_{M_i
 sujeto a la dinámica, $x(0)=x_0$, $h_i(x(t_f))\le0$ y las restricciones de trayectoria, para todo $i\in I$.
 
 \subsubsection{Solución analítica de Jeon, Lee y Tahk (2006)}
-Para tiempo de impacto prescrito $t_d$ común, \textit{Jeon, Lee y Tahk}\scite{InSooJeon} obtienen una ley de guiado cerrada que combina una corrección de posición $a_B$ y una corrección de tiempo $a_F$:
+Para tiempo de impacto fijo $t_d$ común, \textit{Jeon, Lee y Tahk}\scite{InSooJeon} obtienen una ley de guiado cerrada que combina una corrección de posición $a_B$ y una corrección de tiempo $a_F$:
 \begin{equation*}
 	a=a_B+a_F=N V\dot\lambda\left(\frac{3}{2}-\frac{1}{2}\sqrt{1+\frac{240\,V^5}{(NV\dot\lambda)^2R_{\mathrm{go}}^3}\epsilon_T}\right),
 \end{equation*}
