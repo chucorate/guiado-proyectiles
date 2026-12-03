@@ -1,0 +1,39 @@
+\subsection{Dos proyectiles acoplados}
+
+En \href{https://github.com/chucorate/guiado-proyectiles/blob/main/src/modelos/lineal_dos_proyectiles.ipynb}{\texttt{lineal\_dos\_proyectiles.ipynb}} se comparan distintos ángulos relativos de llegada. Los proyectiles parten desde $(0,\pm 200)$, con orientación inicial $0^\circ$, y el objetivo se ubica en $(10000,200)$. Se utilizan $V_M=300$, $t_f=10000/300$, $b=1000$ y $c=10$, y se estudió tanto la solución analítica como la numérica obtenida con \texttt{OptimalControl}.
+
+\begin{table}[H]
+  \centering
+  \caption{Ángulos de llegada y diferencias angulares, en grados. Se muestran la diferencia geométrica $\Delta\theta_{\mathrm{geom}}$ y la linealizada $\Delta\theta_{\mathrm{lin}}$.}
+  \label{tab:angulos}
+  \small
+  \begin{tabular}{@{}rlrrrr@{}}
+    \toprule
+    $\theta_d$ & Método & $\theta_1$ & $\theta_2$ & $\Delta\theta_{\mathrm{geom}}$ & $\Delta\theta_{\mathrm{lin}}$\\
+    \midrule
+    15 & Analítica & 9.09 & -5.71 & 14.80 & 14.89 \\
+      & Numérica  & 9.09 & -5.71 & 14.79 & 14.89 \\
+    \midrule
+    60 & Analítica & 28.83 & -26.13 & 54.96 & 59.64 \\
+      & Numérica  & 28.82 & -26.12 & 54.94 & 59.62 \\
+    \midrule
+    90 & Analítica & 39.10 & -36.97 & 76.08 & 89.70 \\
+      & Numérica  & 39.03 & -36.89 & 75.92 & 89.44 \\
+    \midrule
+    150 & Analítica & 53.09 & -51.81 & 104.90 & 149.11 \\
+      & Numérica  & 53.08 & -51.81 & 104.89 & 149.08 \\
+
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+El costo penaliza la diferencia linealizada $\Delta\theta_{\mathrm{lin}}=(\dot y_1-\dot y_2)/V_M$ respecto de $\theta_d$. Los ángulos geométricos se obtienen como $\theta_i=\arctan(\dot y_i/V_M)$ al tiempo final, usando la velocidad horizontal constante de las trayectorias reconstruidas. En la tabla~\ref{tab:angulos}, ambos métodos siguen la referencia linealizada con errores menores que $1^\circ$, pero el error geométrico se vuelve más grande a medida que $\theta_d$ aumenta.
+
+Con esto, tenemos que la concordancia entre métodos respalda la solución analítica respecto al problema aproximado como uno lineal cuadrático, mientras que el aumento del error geométrico muestra que la aproximación lineal como tal pierde precisión a medida que los ángulos de referencia crecen. La figura~\ref{fig:dos-angulos-analitica} presenta las trayectorias correspondientes, donde se aprecia que efectivamente los ángulos de referencia grandes inducen trayectorias más pronunciadas, alejándose de la hipótesis de ángulos pequeños en la que se basa la aproximación lineal.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.62\linewidth]{lineal_dos_proyectiles/comparacion_angulos_analitica.png}
+  \caption{Trayectorias de la solución analítica para las cuatro referencias angulares de la tabla~\ref{tab:angulos}.}
+  \label{fig:dos-angulos-analitica}
+\end{figure}

@@ -1,0 +1,34 @@
+\subsection{Modelo lineal de un proyectil}
+
+Las simulaciones de \href{https://github.com/chucorate/guiado-proyectiles/blob/main/src/modelos/lineal.ipynb}{\texttt{lineal.ipynb}} inician en $r_{y,0}=-10$, $v_{y,0}=5$, $r_{x,0}=1200$ y $v_{x,0}=-40$. Como el movimiento en $x$ satisface $r_x(t)=1200-40t$, el tiempo de encuentro es $t_f=30\,\mathrm{s}$. Se compararon la ley lineal con restricción dura $r_y(t_f)=0$ y la penalización terminal con $q_f=1$, dejando libre la velocidad transversal (aquella en $y$) final.
+
+\begin{figure}[H]
+  \centering
+  \begin{subfigure}[t]{0.4\linewidth}
+    \centering
+    \includegraphics[width=\linewidth]{lineal/estado_control_paper.png}
+    \caption{Restricción dura.}
+    \label{fig:lineal-dura}
+  \end{subfigure}
+  \hfill
+  \begin{subfigure}[t]{0.4\linewidth}
+    \centering
+    \includegraphics[width=\linewidth]{lineal/estado_control_paper_margen.png}
+    \caption{Penalización terminal $q_f=1$.}
+    \label{fig:lineal-blanda}
+  \end{subfigure}
+  \caption{Estado relativo con restricción terminal dura y con penalización terminal.}
+  \label{fig:lineal-terminal}
+\end{figure}
+
+En las figuras~\ref{fig:lineal-dura} y~\ref{fig:lineal-blanda}, la posición relativa transversal primero aumenta por la velocidad inicial positiva y luego disminuye hasta aproximarse a cero. La velocidad primero es positiva y luego se vuelve negativa, dado que el proyectil debe acercarse al objetivo, reduciendo la posición relativa transversal con el tiempo. Para la ley con restricción dura, la solución exacta del sistema reducido da $v_y(t_f)=-2\,\mathrm{m/s}$. Con $q_f=1$, el error terminal teórico es $r_y(t_f)=(r_{y,0}+v_{y,0}t_f)/(1+q_ft_f^3/3)\approx0.0156\,\mathrm{m}$, por lo que ambas curvas se ven próximas a esta escala, aunque la penalización finita permite un error residual.
+
+La figura~\ref{fig:lineal-colision} muestra las trayectorias en el plano para la ley con restricción terminal dura. En $t_f=30\,\mathrm{s}$, el objetivo y el proyectil alcanzan el punto $(600,150)$ con direcciones de llegada distintas, en concordancia con la velocidad relativa final no nula.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.70\linewidth]{lineal/colision.png}
+
+  \caption{Trayectorias del objetivo y del proyectil bajo control PLC.}
+  \label{fig:lineal-colision}
+\end{figure}
