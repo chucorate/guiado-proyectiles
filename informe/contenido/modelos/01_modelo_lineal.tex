@@ -55,7 +55,7 @@ Con $k_1=6$ y $k_2=3$, ambos valores propios tienen parte real $-3/2<0$, luego $
 \begin{equation*}
 \dot{\hat z}=A\hat z+Bu+L(y-C\hat z),\qquad y=Cz,\quad C=(1,0),
 \end{equation*}
-con $L\in\mathbb R^{2\times1}$ tal que $A-LC$ es Hurwitz. El error $e=z-\hat z$ satisface $\dot e=(A-LC)e$, luego $e(t)\to0$ exponencialmente. Por el principio de separación, el compensador $u=K\hat z$ estabiliza el sistema si $A+BK$ y $A-LC$ lo son. Para el PLC de horizonte finito se usa $u=K_{\mathrm{PLC}}(t)\hat z$ con $L$ suficientemente rápido (polos de $A-LC$ mucho más a la izquierda que $1/t_f$) para que $\hat z\approx z$ antes de $t_f$. Esta combinación es válida por separación en horizonte finito (Anderson \& Moore, cap.~7).
+con $L\in\mathbb R^{2\times1}$ tal que $A-LC$ es Hurwitz. El error $e=z-\hat z$ satisface $\dot e=(A-LC)e$, luego $e(t)\to0$ exponencialmente. Por el principio de separación, el compensador $u=K\hat z$ estabiliza el sistema si $A+BK$ y $A-LC$ lo son. Para el PLC de horizonte finito se usa $u=K_{\mathrm{PLC}}(t)\hat z$ con $L$ suficientemente rápido (polos de $A-LC$ mucho más a la izquierda que $1/t_f$) para que $\hat z\approx z$ antes de $t_f$.
 
 \subsubsection[PLC con qf a infinito]{PLC (con $q_f\to\infty$)}
 
@@ -77,7 +77,7 @@ con $Q=\mathrm{diag}(q_f,0)$. En \textit{Palumbo et al.}~\scite{Palumbo} se da l
 \begin{equation*}
 u_{q_f}(t)=\frac{3}{t_{\mathrm{go}}^2}\left[\frac{r_{y,t}+v_{y,t}\cdot t_{\mathrm{go}}}{1+\frac{3}{q_f t_{\mathrm{go}}^3}}\right],
 \end{equation*}
-y en el límite $q_f\to\infty$ (restricción dura) se obtiene la ley PLC clásica
-\begin{equation*}
-u_\infty(t)=\frac{3}{t_{\mathrm{go}}^2}\left[r_{y,t}+v_{y,t}\cdot t_{\mathrm{go}}\right].
-\end{equation*}
+y en el límite $q_f\to\infty$ (restricción dura) se obtiene la ley PLC clásica $u_\infty(t)=3\left[r_{y,t}+v_{y,t}\cdot t_{\mathrm{go}}\right]/t_{\mathrm{go}}^2.$
+% \begin{equation*}
+% u_\infty(t)=\frac{3}{t_{\mathrm{go}}^2}\left[r_{y,t}+v_{y,t}\cdot t_{\mathrm{go}}\right].
+% \end{equation*}

@@ -15,10 +15,10 @@ El estado es $x=(\vec r_1,\vec v_1,\ldots,\vec r_N,\vec v_N,\vec x_T,\vec v_T)\i
 \begin{equation*}
 	h_i(x(t_f))\le0,\qquad h_i(x):=\|\vec r_i\|^2-\varepsilon^2,\qquad\forall i\in I.
 	\end{equation*}
-	Con $U=\prod_{i\in I}[-u_{\max,i},u_{\max,i}]$ y costo instantáneo $\ell(x,u)=\frac{\alpha}{2}\sum_{i\in I}u_i^2+\beta$, el problema de Bolza a tiempo final libre es
+	Con $U=\prod_{i\in I}[-u_{\max,i},u_{\max,i}]$, el problema de Bolza a tiempo final libre es
 	\begin{equation*}
 	\min_{\substack{t_f>0\\u\in L^\infty([0,t_f],U)}}
-	J(u,t_f):=\int_0^{t_f}\ell(x(t),u(t))\,dt,
+	J(u,t_f):=\int_0^{t_f}\frac{\alpha}{2}\sum_{i\in I}u_i^2+\beta\,dt,
 \end{equation*}
 
 sujeto a la dinámica, $x(0)=x_0$, y $h_i(x(t_f))\le0$ para todo $i\in I$. La penalización del tiempo se aplica una sola vez, pues todos comparten $t_f$.
@@ -27,19 +27,14 @@ Para favorecer que los proyectiles lleguen por primera vez en tiempos cercanos (
 \begin{equation*}
 	r_{x_i}(t)^2+r_{y_i}(t)^2+s_i(t)\ge\varepsilon^2,\qquad\forall t\in[0,t_f],\quad\forall i\in I.
 	\end{equation*}
-	Mientras $R_i\ge\varepsilon$ se tiene $s_i=0$; si el proyectil entra antes ($R_i<\varepsilon$), la restricción obliga a $s_i\ge\varepsilon^2-R_i^2>0$. El costo se redefine como
+	Mientras $R_i\ge\varepsilon$ se tiene $s_i=0$; si el proyectil entra antes ($R_i<\varepsilon$), la restricción obliga a $s_i\ge\varepsilon^2-R_i^2>0$. El costo se redefine, para un $\gamma>0$ que penaliza la llegada temprana, como:
 	\begin{equation*}
-	\ell(x,w)=\beta+\sum_{i\in I}\Big(\frac{\alpha}{2}u_i^2+\gamma s_i\Big),\qquad\alpha>0,\ \beta>0,\ \gamma>0,
+	\ell(x,w)=\beta+\sum_{i\in I}\Big(\frac{\alpha}{2}u_i^2+\gamma s_i\Big),\qquad\alpha>0,\ \beta>0,\ \gamma>0.
 \end{equation*}
-
-donde $\gamma$ penaliza la llegada temprana.
 
 \subsubsection{Caso particular con objetivo estático}
 
-Para este caso, asumimos que el objetivo permanece fijo en $\vec x_{T,0}$, de modo que $\vec v_T=\vec a_T=0$, $\vec r_i=\vec x_{T,0}-\vec x_{M_i}$ y $\vec v_i=-\vec v_{M_i}$. La rapidez $V_{M_i}=\|\vec v_{M_i,0}\|>0$ es constante, y escribimos $\vec r_i=(r_{x_i},r_{y_i})$, $\vec v_{M_i}=V_{M_i}(\cos\theta_{M_i},\sin\theta_{M_i})$. El estado es
-\begin{equation*}
-	x=(r_{x_1},r_{y_1},\theta_{M_1},\ldots,r_{x_N},r_{y_N},\theta_{M_N})\in\mathbb R^{3N}.
-\end{equation*}
+Para este caso, asumimos que el objetivo permanece fijo en $\vec x_{T,0}$. La rapidez $V_{M_i}=\|\vec v_{M_i,0}\|>0$ es constante, y escribimos $\vec r_i=(r_{x_i},r_{y_i})$, $\vec v_{M_i}=V_{M_i}(\cos\theta_{M_i},\sin\theta_{M_i})$. El estado se define en $\mathbb{R}^{3N}$ como $\vec r_i$ y $\theta_{M_i}$ para cada misil
 
 Aplicando el mismo razonamiento que en el \hyperref[sec:no-lineal]{modelamiento no lineal}, pero con $u_i$ perpendicular a la velocidad (en lugar de la LOS, para mayor estabilidad numérica), se obtiene
 \begin{equation*}
