@@ -45,12 +45,12 @@ donde para calcular $\mathcal{O}$ usamos que $A_{\mathrm{orig}}^2=0$. Se tiene q
 
 Con $k_1=6$ y $k_2=3$, ambos valores propios tienen parte real $-3/2<0$, luego $A+BK$ es Hurwitz y el sistema es estabilizable.
 
-\textbf{Compensador asintótico:} En la práctica solo se mide $r_y$ (seeker), por lo que se requiere un observador para estimar $v_y$. Se usa un observador de Luenberger de orden completo:
+\textbf{Compensador asintótico:} En la práctica solo se mide $r_y$ (seeker), por lo que se requiere un observador para estimar $v_y$. el observador de Luenberger es:
 \begin{equation*}
-\dot{\hat z}=A\hat z+Bu+L(y-C\hat z),\qquad y=Cz,\quad C=(1,0),
+\dot{\hat z}=A\hat z+Bu+L(\hat y-y),\qquad \hat y=C\hat z,
 \end{equation*}
 
-con $L\in\mathbb R^{2\times1}$ tal que $A-LC$ es Hurwitz. El error $e=z-\hat z$ satisface $\dot e=(A-LC)e$, luego $e(t)\to0$ exponencialmente. Por el principio de separación, el compensador $u=K\hat z$ estabiliza el sistema si $A+BK$ y $A-LC$ lo son. Para el PLC de horizonte finito se usa $u=K_{\mathrm{PLC}}(t)\hat z$ con $L$ suficientemente rápido (polos de $A-LC$ mucho más a la izquierda que $1/t_f$) para que $\hat z\approx z$ antes de $t_f$. Esta combinación es válida por separación en horizonte finito (Anderson \& Moore, cap.~7).
+con $L\in\mathbb R^{2\times1}$ tal que $A+LC$ es Hurwitz. El error $e=z-\hat z$ satisface $\dot e=(A+LC)e$. El sistema es detectable si existe $L$ tal que $A+LC$ es Hurwitz. Equivalentemente con $C=(1,0)$, podemos ver facilmente que $(A,C)$ es observable ya que $CA = (0,1)$ por ende también es detectable y $e(t)\to0$ exponencialmente.
 
 \subsubsection[PLC con qf a infinito]{PLC (con $q_f\to\infty$)}
 
